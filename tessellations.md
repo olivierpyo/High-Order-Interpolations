@@ -1,160 +1,92 @@
+# Tests de tessellation, récap :
 
-# Test de tessellation
+## RTX Pro 45000 Blackwell :
 
-## Hex 20
+```c
+  Chukrut       | cell:     94 080 | vert:   399 960 | BVH:    40 405 504 B <=> 38.5"Mo"
+  Chukrut_T0    | cell:  4 515 840 | vert:   784 080 | "erreur conversion .vtu > .msh"
+  Chukrut_T1    | cell:  4 592 640 | vert:   799 680 |
+//Chukrut_T2    | cell:  4 592 640 | vert:   799 680 |
 
-### ❌ `high_bent_block_hex20_with_scalar.msh`
+  Kyoto         | cell:  6 533 341 | vert: 9 665 591 | BVH:   986 493 696 B <=> 940"Mo"
+  Kyoto_T0      | cell: 52 266 550 | vert: 8 762 550 | "erreur conversion .vtu > .msh"
+  Kyoto_T1      | cell: 52 266 728 | vert: 8 762 550 |
+//Kyoto_T2      | cell: 52 266 728 | vert: 8 762 550 |
 
-- meshio conversion `.msh > .vtu`
-- paraview ouvre le `vtu` avec des cellules de type `TRI-QUADRATIC HEXAHEDRON`
-- paraview filtre "tessellation" : `error CELL TYPE 29 not supported`
+  PML           | cell:      8 000 | vert:     9 261 | BVH:     1 005 952 B <=> 982"Ko"
+  PML_T0        | cell:    384 000 | vert:    68 921 | "erreur conversion .vtu > .msh"
+//PML_T1        | cell:    384 000 | vert:    68 921 |
 
-### ✅ `low_bent_block_hex20_with_scalar.msh`
+  low_tet10     | cell:         52 | vert:       130 | BVH:        10 880 B
+  low_tet10_T0  | cell:        416 | vert:       130 | BVH:        16 512 B
+  low_tet10_T1  | cell:      1 364 | vert:       384 | BVH:        54 400 B
+  low_tet10_T2  | cell:      3 276 | vert:       874 | BVH:       126 720 B
+  low_tet10_T3  | cell:      3 684 | vert:       982 | BVH:       142 720 B
+//low_tet10_T4  | cell:      3 684 | vert:       982 | BVH:       142 720 B
 
-- meshio conversion `.msh > .vtu`
-- paraview ouvre le `vtu` avec des cellules de type `QUADRATIC HEXAHEDRON`
-- paraview filtre "tessellation" :
-	- Slider à 0, c'est bon
-	- Slider à 1, c'est bon
-	- Slider à 2, c'est bon
-	- Slider à 3 et +, pas de changement c'est le même que slider à 2
-- fonctionne
+  high_tet10    | cell:     60 828 | vert:    89 360 | BVH:     9 613 184 B
+  high_tet10_T0 | cell:    486 624 | vert:    89 360 | BVH:    16 516 480 B
+//high_tet10_T1 | cell:    486 624 | vert:    89 360 | BVH:    16 516 480 B
 
-NORMAL :
-![low_hex20.png](./scr/tessellation/low_hex20.png)
+  low_hex20     | cell:         36 | vert:       264 | BVH:        18 304 B
+  low_hex20_T0  | cell:      1 728 | vert:       441 | BVH:        67 712 B
+  low_hex20_T1  | cell:      4 608 | vert:     1 065 | BVH:       160 128 B
+  low_hex20_T2  | cell:     23 110 | vert:     4 727 | BVH:       816 384 B
+//low_hex20_T3  | cell:     23 110 | vert:     4 727 | BVH:       816 384 B
 
-TESSELLATION_0 :
-![low_hex20_tessellation_0.png](./scr/tessellation/low_hex20_tessellation_0.png)
+  high_hex20 > "est en réalité un hex27" ...
+  hex27 : "erreur tessellation (paraview)", TRIQUADRATIC HEXAHEDRON, 'error CELL TYPE 29 not supported'
+  tet20 : "erreur conversion .msh > .vtu", KeyError: 'tetra20'
+  hex64 : "erreur conversion .msh > .vtu", KeyError: 'hexahedron64'
+```
 
-TESSELLATION_1 :
-![low_hex20_tessellation_1.png](./scr/tessellation/low_hex20_tessellation_1.png)
+les erreurs .vtu > .msh c'est :
+```bash
+File "/usr/lib/python3/dist-packages/meshio/gmsh/_gmsh41.py", line 473, in _write_entities
+    physical_tag = tag_data["gmsh:physical"][matching_cell_block[0]][0]
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'gmsh:physical'
+```
+j'ai tenté de coutourer en exportant pour gmsh 2.2, et ça exporte, mais LVRC ne prends pas en charge gmsh 2.2
 
-TESSELLATION_2 :
-![low_hex20_tessellation_2.png](./scr/tessellation/low_hex20_tessellation_2.png)
+## RTX 3060 TI LHR :
 
-## Hex 27
+(je me suis trompé, j'ai fait les premiers report de BVH sur l'autre PC... bon je les laisse au cas où)
 
-### ❌ `high_bent_block_hex27_with_scalar.msh`
+```c
+  Chukrut       | cell:     94 080 | vert:   399 960 | BVH:    48 710 272 B
+  Chukrut_T0    | cell:  4 515 840 | vert:   784 080 | "erreur conversion .vtu > .msh"
+  Chukrut_T1    | cell:  4 592 640 | vert:   799 680 |
+//Chukrut_T2    | cell:  4 592 640 | vert:   799 680 |
 
-- meshio conversion `.msh > .vtu`
-- paraview ouvre le `vtu` avec des cellules de type `TRI-QUADRATIC HEXAHEDRON`
-- paraview filtre "tessellation" : `error CELL TYPE 29 not supported`
+  Kyoto         | cell:  6 533 341 | vert: 9 665 591 | BVH: 1 256 692 224 B
+  Kyoto_T0      | cell: 52 266 550 | vert: 8 762 550 | "erreur conversion .vtu > .msh"
+  Kyoto_T1      | cell: 52 266 728 | vert: 8 762 550 |
+//Kyoto_T2      | cell: 52 266 728 | vert: 8 762 550 |
 
-### ❌ `low_bent_block_hex27_with_scalar.msh`
+  PML           | cell:      8 000 | vert:     9 261 | BVH:     1 156 224 B
+  PML_T0        | cell:    384 000 | vert:    68 921 | "erreur conversion .vtu > .msh"
+//PML_T1        | cell:    384 000 | vert:    68 921 |
 
-- meshio conversion `.msh > .vtu`
-- paraview ouvre le `vtu` avec des cellules de type `TRI-QUADRATIC HEXAHEDRON`
-- paraview filtre "tessellation" : `error CELL TYPE 29 not supported`
+  low_tet10     | cell:         52 | vert:       130 | BVH:        13 440 B
+  low_tet10_T0  | cell:        416 | vert:       130 | BVH:        20 992 B
+  low_tet10_T1  | cell:      1 364 | vert:       384 | BVH:        63 232 B
+  low_tet10_T2  | cell:      3 276 | vert:       874 | BVH:       150 784 B
+  low_tet10_T3  | cell:      3 684 | vert:       982 | BVH:       172 416 B
+//low_tet10_T4  | cell:      3 684 | vert:       982 | BVH:       172 416 B
 
-## Hex 64
+  high_tet10    | cell:     60 828 | vert:    89 360 | BVH:    11 639 552 B
+  high_tet10_T0 | cell:    486 624 | vert:    89 360 | BVH:    20 454 528 B
+//high_tet10_T1 | cell:    486 624 | vert:    89 360 | BVH:    20 454 528 B
 
-### ❌ `high_bent_block_hex64_with_scalar.msh`
+  low_hex20     | cell:         36 | vert:       264 | BVH:        23 296 B
+  low_hex20_T0  | cell:      1 728 | vert:       441 | BVH:        77 440 B
+  low_hex20_T1  | cell:      4 608 | vert:     1 065 | BVH:       201 728 B
+  low_hex20_T2  | cell:     23 110 | vert:     4 727 | BVH:     1 033 728 B
+//low_hex20_T3  | cell:     23 110 | vert:     4 727 | BVH:     1 033 728 B
 
-- meshio conversion `.msh > .vtu` : `KeyError: 'hexahedron64'`
-
-### ❌ `low_bent_block_hex64_with_scalar.msh`
-
-- meshio conversion `.msh > .vtu` : `KeyError: 'hexahedron64'`
-
-## Tet 10
-
-### ✅ `high_bent_block_tet10_with_scalar.msh`
-
-- meshio conversion `.msh > .vtu`
-- paraview ouvre le `vtu` avec des cellules de type `QUADRATIC TETRAHEDRON`
-- paraview filtre "tessellation" :
-	- Slider à 0, c'est bon
-	- Slider à 1 et +, pas de changement c'est le même que slider à 0
-- fonctionne
-
-NORMAL :
-![high_tet10.png](./scr/tessellation/high_tet10.png)
-
-TESSELLATION_0 :
-![high_tet10_tessellation_0.png](./scr/tessellation/high_tet10_tessellation_0.png)
-
-### ✅ `low_bent_block_tet10_with_scalar.msh`
-
-- meshio conversion `.msh > .vtu`
-- paraview ouvre le `vtu` avec des cellules de type `QUADRATIC TETRAHEDRON`
-- paraview filtre "tessellation" :
-	- Slider à 0, c'est bon
-	- Slider à 1, c'est bon
-	- Slider à 2, c'est bon
-	- Slider à 3, c'est bon
-	- Slider à 4 et +, pas de changement c'est le même que slider à 3
-- fonctionne
-
-NORMAL :
-![low_tet10.png](./scr/tessellation/low_tet10.png)
-
-TESSELLATION_0 :
-![low_tet10_tessellation_0.png](./scr/tessellation/low_tet10_tessellation_0.png)
-
-TESSELLATION_1 :
-![low_tet10_tessellation_1.png](./scr/tessellation/low_tet10_tessellation_1.png)
-
-TESSELLATION_2 :
-![low_tet10_tessellation_2.png](./scr/tessellation/low_tet10_tessellation_2.png)
-
-TESSELLATION_3 :
-![low_tet10_tessellation_3.png](./scr/tessellation/low_tet10_tessellation_3.png)
-
-## Tet 20
-
-### ❌ `high_bent_block_tet20_with_scalar.msh`
-
-- meshio conversion `.msh > .vtu` : `KeyError: 'tetra20'`
-
-### ❌ `low_bent_block_tet20_with_scalar.msh`
-
-- meshio conversion `.msh > .vtu` : `KeyError: 'tetra20'`
-
-## ✅ PML `PML_v41.msh`
-
-- meshio conversion `.msh > .vtu`
-- paraview ouvre le `vtu` avec des cellules de type `HEXAHEDRON`
-- paraview filtre "tessellation" :
-	- Slider à 0, c'est bon
-	- Slider à 1 et +, pas de changement c'est le même que slider à 0
-- fonctionne
-
-NORMAL :
-![PML.png](./scr/tessellation/PML.png)
-
-TESSELLATION_0 :
-![PML_tessellation_0.png](./scr/tessellation/PML_tessellation_0.png)
-
-## ✅ Chukrut `010_wrong_data1.msh`
-
-- meshio conversion `.msh > .vtu`
-- paraview ouvre le `vtu` avec des cellules de type `QUADRATIC HEXAHEDRON`
-- paraview filtre "tessellation" :
-	- Slider à 0, c'est bon
-	- Slider à 1 et +, pas de changement c'est le même que slider à 0
-- fonctionne
-
-NORMAL :
-![chukrut.png](./scr/tessellation/chukrut.png)
-
-TESSELLATION_0 :
-![chukrut_tessellation_0.png](./scr/tessellation/chukrut_tessellation_0.png)
-
-## ✅ Kyoto `w0_ascii.msh`
-
-- meshio conversion `.msh > .vtu`
-- paraview ouvre le `vtu` avec des cellules de type `QUADRATIC HEXAHEDRON`
-- paraview filtre "tessellation" :
-	- Slider à 0, c'est bon
-	- Slider à 1 et +, pas de changement c'est le même que slider à 0
-- fonctionne
-
-NORMAL :
-![kyoto.png](./scr/tessellation/kyoto.png)
-
-TESSELLATION_0 :
-![kyoto_tessellation_0.png](./scr/tessellation/kyoto_tessellation_0.png)
-
-> PS : sur Kyoto en .vtu avec paraview, il y a un petit souci au clic enfoncé de souris, il s'affiche ça (pour normal ou tessellé, les deux) :
-
-![kyoto_bug.png](./scr/tessellation/kyoto_bug.png)
+  high_hex20 > "est en réalité un hex27" ...
+  hex27 : "erreur tessellation (paraview)", TRIQUADRATIC HEXAHEDRON, 'error CELL TYPE 29 not supported'
+  tet20 : "erreur conversion .msh > .vtu", KeyError: 'tetra20'
+  hex64 : "erreur conversion .msh > .vtu", KeyError: 'hexahedron64'
+```
