@@ -40,18 +40,9 @@
   hex64 : "erreur conversion .msh > .vtu", KeyError: 'hexahedron64'
 ```
 
-les erreurs .vtu > .msh c'est :
-```bash
-File "/usr/lib/python3/dist-packages/meshio/gmsh/_gmsh41.py", line 473, in _write_entities
-    physical_tag = tag_data["gmsh:physical"][matching_cell_block[0]][0]
-                   ~~~~~~~~^^^^^^^^^^^^^^^^^
-KeyError: 'gmsh:physical'
-```
-j'ai tenté de coutourer en exportant pour gmsh 2.2, et ça exporte, mais LVRC ne prends pas en charge gmsh 2.2
-
 ## RTX 3060 TI LHR :
 
-(je me suis trompé, j'ai fait les premiers report de BVH sur l'autre PC... bon je les laisse au cas où)
+(seulement les BVH sont différents)
 
 ```c
   Chukrut       | cell:     94 080 | vert:   399 960 | BVH:    48 710 272 B
@@ -90,3 +81,14 @@ j'ai tenté de coutourer en exportant pour gmsh 2.2, et ça exporte, mais LVRC n
   tet20 : "erreur conversion .msh > .vtu", KeyError: 'tetra20'
   hex64 : "erreur conversion .msh > .vtu", KeyError: 'hexahedron64'
 ```
+
+## PS
+
+les erreurs de conversion arrière ".vtu > .msh" c'est :
+```bash
+File "/usr/lib/python3/dist-packages/meshio/gmsh/_gmsh41.py", line 473, in _write_entities
+    physical_tag = tag_data["gmsh:physical"][matching_cell_block[0]][0]
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'gmsh:physical'
+```
+j'ai tenté de coutourer en exportant pour gmsh 2.2, et ça exporte, mais LVRC ne prends pas en charge gmsh 2.2
