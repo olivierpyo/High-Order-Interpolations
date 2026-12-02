@@ -2,12 +2,9 @@
 
 ## RTX Pro 45000 Blackwell :
 
-```c
-  Kyoto         | cell:  6 533 341 | vert: 9 665 591 | BVH:   986 493 696 B <=> 940"Mo"
-  Kyoto_T0      | cell: 52 266 550 | vert: 8 762 550 | "erreur conversion .vtu > .msh"
-  Kyoto_T1      | cell: 52 266 728 | vert: 8 762 550 |
-//Kyoto_T2      | cell: 52 266 728 | vert: 8 762 550 |
+Conversion "normale" :
 
+```c
   PML           | cell:      8 000 | vert:     9 261 | BVH:     1 005 952 B <=> 982"Ko"
   PML_T0        | cell:    384 000 | vert:    68 921 | "erreur conversion .vtu > .msh"
 //PML_T1        | cell:    384 000 | vert:    68 921 |
@@ -28,11 +25,9 @@
   low_hex20_T1  | cell:      4 608 | vert:     1 065 | BVH:       160 128 B
   low_hex20_T2  | cell:     23 110 | vert:     4 727 | BVH:       816 384 B
 //low_hex20_T3  | cell:     23 110 | vert:     4 727 | BVH:       816 384 B
-
-
 ```
 
-Avec meshioplusplus, et,
+Conversion avec meshioplusplus, et,
 En dupliquant (dans le .vtu) le geometrical avec le nom physical.
 <DataArray type="Int32" Name="gmsh:geometrical" format="ascii">
 <DataArray type="Int32" Name="gmsh:physical" format="ascii">
@@ -42,6 +37,11 @@ En dupliquant (dans le .vtu) le geometrical avec le nom physical.
   Chukrut_T0    | cell:  4 515 840 | vert:   784 080 | BVH:   146 241 024 B <=> 139"Mo"
   Chukrut_T1    | cell:  4 592 640 | vert:   799 680 | BVH:   148 854 784 B <=> 142"Mo"
 //Chukrut_T2    | cell:  4 592 640 | vert:   799 680 | BVH:   148 854 784 B <=> 142"Mo"
+
+  Kyoto         | cell:  6 533 341 | vert: 9 665 591 | BVH:   986 493 696 B <=> 940"Mo"
+  Kyoto_T0      | cell: 52 266 550 | vert: 8 762 550 | BVH:   
+  Kyoto_T1      | cell: 52 266 728 | vert: 8 762 550 |
+//Kyoto_T2      | cell: 52 266 728 | vert: 8 762 550 |
 ```
 
 Juste avec meshioplusplus :
