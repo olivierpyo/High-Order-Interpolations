@@ -35,12 +35,12 @@
 //low_hex20_T3  | cell:     23 110 | vert:     4 727 | BVH:       816 384 B
 
   
-  (avec "meshioplusplus_convert_msh_to_vtu.py")
+  (avec meshioplusplus)
   high_tet20    | cell:     60 828 | vert:   292 810 | BVH:    23 444 224 B
   high_tet20_T0 | cell:    486 624 | vert:    89 360 | BVH:    16 516 480 B
 //high_tet20_T1 | cell:    486 624 | vert:    89 360 | BVH:    16 516 480 B
 
-  (avec "meshioplusplus_convert_msh_to_vtu.py")
+  (avec meshioplusplus)
   high_hex64    | cell:     57 600 | vert: 1 644 169 | BVH:    80 235 008 B
   high_hex64_T0 | cell:  2 764 800 | vert:   500 625 | BVH:    89 446 784 B
 //high_hex64_T1 | cell:  2 764 800 | vert:   500 625 | BVH:    89 446 784 B
