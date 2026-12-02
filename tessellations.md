@@ -3,11 +3,6 @@
 ## RTX Pro 45000 Blackwell :
 
 ```c
-  Chukrut       | cell:     94 080 | vert:   399 960 | BVH:    40 405 504 B <=> 38.5"Mo"
-  Chukrut_T0    | cell:  4 515 840 | vert:   784 080 | "erreur conversion .vtu > .msh"
-  Chukrut_T1    | cell:  4 592 640 | vert:   799 680 |
-//Chukrut_T2    | cell:  4 592 640 | vert:   799 680 |
-
   Kyoto         | cell:  6 533 341 | vert: 9 665 591 | BVH:   986 493 696 B <=> 940"Mo"
   Kyoto_T0      | cell: 52 266 550 | vert: 8 762 550 | "erreur conversion .vtu > .msh"
   Kyoto_T1      | cell: 52 266 728 | vert: 8 762 550 |
@@ -34,18 +29,29 @@
   low_hex20_T2  | cell:     23 110 | vert:     4 727 | BVH:       816 384 B
 //low_hex20_T3  | cell:     23 110 | vert:     4 727 | BVH:       816 384 B
 
-  
-  (avec meshioplusplus)
+
+```
+
+Avec meshioplusplus, et,
+En dupliquant (dans le .vtu) le geometrical avec le nom physical.
+<DataArray type="Int32" Name="gmsh:geometrical" format="ascii">
+<DataArray type="Int32" Name="gmsh:physical" format="ascii">
+
+```c
+  Chukrut       | cell:     94 080 | vert:   399 960 | BVH:    40 405 504 B <=> 38.5"Mo"
+  Chukrut_T0    | cell:  4 515 840 | vert:   784 080 | BVH:   146 241 024 B <=> 139"Mo"
+  Chukrut_T1    | cell:  4 592 640 | vert:   799 680 | BVH:   148 854 784 B <=> 142"Mo"
+//Chukrut_T2    | cell:  4 592 640 | vert:   799 680 | BVH:   148 854 784 B <=> 142"Mo"
+```
+
+Juste avec meshioplusplus :
+
+```c
   high_tet20    | cell:     60 828 | vert:   292 810 | BVH:    23 444 224 B
   high_tet20_T0 | cell:    486 624 | vert:    89 360 | BVH:    16 516 480 B
 //high_tet20_T1 | cell:    486 624 | vert:    89 360 | BVH:    16 516 480 B
 
-  (avec meshioplusplus)
   high_hex64    | cell:     57 600 | vert: 1 644 169 | BVH:    80 235 008 B
   high_hex64_T0 | cell:  2 764 800 | vert:   500 625 | BVH:    89 446 784 B
 //high_hex64_T1 | cell:  2 764 800 | vert:   500 625 | BVH:    89 446 784 B
-
-
-  high_hex20 > "est en réalité un hex27" ...
-  hex27 : "erreur tessellation (paraview)", TRIQUADRATIC HEXAHEDRON, 'error CELL TYPE 29 not supported'
 ```
