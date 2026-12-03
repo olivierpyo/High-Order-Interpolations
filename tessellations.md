@@ -2,7 +2,7 @@
 
 ## RTX Pro 45000 Blackwell :
 
-Conversion "normale" :
+- Conversion "normale" :
 
 ```c
   low_tet10     | cell:         52 | vert:       130 | BVH:        10 880 B
@@ -23,10 +23,12 @@ Conversion "normale" :
 //low_hex20_T3  | cell:     23 110 | vert:     4 727 | BVH:       816 384 B
 ```
 
-Conversion avec meshioplusplus, et,
-En dupliquant (dans le .vtu) le geometrical avec le nom physical.
+- Conversion avec meshioplusplus, et,
+- En dupliquant (dans le .vtu) le geometrical avec le nom physical.
+```html
 <DataArray type="Int32" Name="gmsh:geometrical" format="ascii">
 <DataArray type="Int32" Name="gmsh:physical" format="ascii">
+```
 
 ```c
   CAMERA: 0.000000,0.000000,-96.969696|0.999736,0.001125,0.001032,0.022894|122.501938|55.000000
@@ -47,7 +49,7 @@ En dupliquant (dans le .vtu) le geometrical avec le nom physical.
 //PML_T1        | cell:    384 000 | vert:    68 921 |
 ```
 
-Juste avec meshioplusplus :
+- Juste avec meshioplusplus :
 
 ```c
   CAMERA: -0.500000,-0.500000,-0.200000|-0.023163,0.346306,0.937498,0.025166|1.428542|55.000000
