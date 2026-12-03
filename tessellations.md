@@ -47,6 +47,11 @@
   PML           | cell:      8 000 | vert:     9 261 | BVH:     1 005 952 B <=> 982"Ko"  | FPS : 14 (with sample 0.005)
   PML_T0        | cell:    384 000 | vert:    68 921 | BVH:    14 154 752 B <=> 13.5"Mo" | FPS : 35 (solution lost, i added transparency to simulate difficulty)
 //PML_T1        | cell:    384 000 | vert:    68 921 |
+
+("je l'ai refait, avec une conversion geo1-sol6 en geo1-sol1, donc un hexahedron ordre 1 lineaire")
+  PML_LINEAR    | cell:  1 728 000 | vert: 2 744 000 | BVH:   218 179 712 B <=> 208"Mo" 
+  PML_LINEAR_T0 | cell: 82 944 000 | vert:13 997 521 | BVH: 2 806 257 280 B <=> 2676"Mo"
+//PML_LINEAR_T1 | cell: 82 944 000 | vert:13 997 521 |
 ```
 
 - Juste avec meshioplusplus :
